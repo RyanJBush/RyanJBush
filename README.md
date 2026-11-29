@@ -73,3 +73,57 @@ Built a checksum-pinned EIA-930 backtest. A frozen ridge model reduced MAE by 25
 Built a reproducible voltage replay comparing fixed limits with a causal rolling median/MAD detector. On one held-out synthetic fixture, fixed limits detected 6 of 6 faults with 5 unmatched alerts. Rolling MAD detected 5 of 6 with 4 unmatched alerts and missed a sustained voltage shift.
 
 [Repository and demo](https://github.com/RyanJBush/Smart-Grid-Sensor-Anomaly-Detection) · [Held-out report](https://github.com/RyanJBush/Smart-Grid-Sensor-Anomaly-Detection/blob/e67ee00ec3031deac3ff59ea2ec23530ef69b1f6/results/heldout/heldout_report.md) · [Replay chart](https://github.com/RyanJBush/Smart-Grid-Sensor-Anomaly-Detection/blob/e67ee00ec3031deac3ff59ea2ec23530ef69b1f6/results/heldout/heldout_chart.png) · [Passing CI run](https://github.com/RyanJBush/Smart-Grid-Sensor-Anomaly-Detection/actions/runs/42674141699/attempts/2)
+
+### Model Regression Detection System
+
+Built a CI gate that compares a candidate retrieval run with a pinned baseline using paired BM25 Recall@3 and exact arithmetic. The gate checks that the reports are comparable before applying the regression threshold.
+
+In the hosted synthetic demo, a drop of exactly 0.05 passed, a drop of 0.10 failed, and a missing query made the comparison invalid.
+
+[Repository](https://github.com/RyanJBush/Model-Regression-Detection-System) · [Hosted demo](https://github.com/RyanJBush/Model-Regression-Detection-System/blob/88162ed4217ab005e02d236552a6c2242687da12/README.md#hosted-demo-github-actions) · [Passing boundary run](https://github.com/RyanJBush/Model-Regression-Detection-System/actions/runs/42453419077)
+
+### Privacy-Preserving AI Sanitizer
+
+Built a Python sanitizer that validates and redacts supported personal-information spans before a mock provider call. The demo compares a regex baseline with Presidio under the same narrow entity rules.
+
+On the synthetic held-out fixture, the baseline fully covered 28/28 gold spans and Presidio covered 27/28. The fixture covers three entity types under explicit format limits.
+
+[Repository](https://github.com/RyanJBush/Privacy-Preserving-AI-Sanitizer) · [Demo walkthrough](https://github.com/RyanJBush/Privacy-Preserving-AI-Sanitizer/blob/56f9478ad4ce8a8448c3a3ac9c56e49e01864e5d/WALKTHROUGH.md) · [Held-out results](https://github.com/RyanJBush/Privacy-Preserving-AI-Sanitizer/blob/56f9478ad4ce8a8448c3a3ac9c56e49e01864e5d/README.md#heldout-exact-span-after-validation-scope-gate-thresholds-and-overlap-resolution)
+
+### Fraud Detection API & Risk Dashboard
+
+Built a local FastAPI fraud-scoring API and Streamlit dashboard with a chronological train, validation, and test split. The dashboard demo runs on a synthetic fixture.
+
+On 56,962 held-out transactions with 75 labeled frauds, logistic regression scored 0.6964 average precision versus 0.0013 for a constant-score baseline. At the validation-selected threshold, the model flagged 80 transactions, including 54 labeled frauds. These are batch evaluation results.
+
+[Repository](https://github.com/RyanJBush/Fraud-Detection-API-Risk-Dashboard) · [Local demo](https://github.com/RyanJBush/Fraud-Detection-API-Risk-Dashboard/blob/2a7410c5a2c9f645b9e016ff2d11a25cf4884033/docs/demo.md) · [Held-out results](https://github.com/RyanJBush/Fraud-Detection-API-Risk-Dashboard/blob/2a7410c5a2c9f645b9e016ff2d11a25cf4884033/reports/heldout_results.json)
+
+### Financial Report Analyst Agent
+
+Built a filing analyst that answers supported questions from one Microsoft FY2024 10-K with source-linked facts, deterministic calculations, and validated citations. Unsupported questions return an explicit unresolved result.
+
+The frozen 40-case evaluation recorded 16/16 correct values, 8/8 correct calculations, 40/40 citation-valid cases, and 24/24 appropriate non-answers.
+
+[Repository](https://github.com/RyanJBush/Financial-Report-Analyst-Agent) · [Demo](https://github.com/RyanJBush/Financial-Report-Analyst-Agent/blob/832a2d2386c136bc407e9b4542a726d8c77f4143/docs/DEMO.md) · [Frozen evaluation](https://github.com/RyanJBush/Financial-Report-Analyst-Agent/blob/832a2d2386c136bc407e9b4542a726d8c77f4143/evaluation/results/answer_eval_release_snapshot_mode.txt)
+
+### God's Eye View — 3D Geospatial Intelligence
+
+Built an interactive Three.js globe and table for exploring historical earthquake records and descriptive DBSCAN groupings. The reproducible Python analysis uses one frozen 623-record USGS snapshot. The public demo uses synthetic points.
+
+[Repository](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence) · [Public synthetic demo](https://ryanjbush.github.io/Gods-Eye-View-3D-Geospatial-Intelligence/) · [Data and analysis contract](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/blob/e62f68838f8db611be85a422fad1d1fed023d8f8/docs/contract.md) · [Passing CI run](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/actions/runs/43692802108)
+
+### Voice-Enabled Multimodal Operations Agent
+
+Built a local dashboard-triage prototype that uses Whisper to transcribe audio, Granite Vision to extract dashboard readings, and deterministic checks to answer questions about one supported metric at a time.
+
+The recorded synthetic benchmark completed 12/12 typed and text-to-speech calls with schema-valid output. The current snapshot passed 98 tests. The recorded model benchmark used an earlier adapter revision.
+
+[Repository](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent) · [Local demo](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/DEMO.md) · [Recorded benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/benchmark/REPORT-run-002.md)
+
+### Relay
+
+Built a local visual editor for a bounded four-node workflow (Input → Prompt Template → Model → Output). Relay supports a deterministic stub, opt-in local Ollama inference, JSON export, CLI replay, and execution traces.
+
+The stub and local Ollama model each classified 16 of 24 cases correctly on the frozen synthetic held-out evaluation.
+
+[Repository](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder) · [Demo preview](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/relay-demo.gif) · [Frozen evaluation](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/evaluation.md) · [Passing CI run](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/actions/runs/44870347168)
