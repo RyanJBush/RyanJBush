@@ -127,3 +127,27 @@ Built a local visual editor for a bounded four-node workflow (Input → Prompt T
 The stub and local Ollama model each classified 16 of 24 cases correctly on the frozen synthetic held-out evaluation.
 
 [Repository](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder) · [Demo preview](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/relay-demo.gif) · [Frozen evaluation](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/evaluation.md) · [Passing CI run](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/actions/runs/44870347168)
+
+### Self-Learning AI Agent with Persistent Memory
+
+Built a local Python assistant that applies explicitly approved formatting preferences across process restarts. SQLite stores one active value per profile and preference, with commands to inspect, correct, and forget it.
+
+All 24 frozen synthetic lifecycle actions passed. On eight eligible responses, memory-on applied the expected preference in 8/8 cases and memory-off in 1/8.
+
+[Repository](https://github.com/RyanJBush/Self-Learning-AI-Agent-with-Persistent-Memory) · [Demo](https://github.com/RyanJBush/Self-Learning-AI-Agent-with-Persistent-Memory/blob/d89423fcd13a12b5510cfc707df22da02218a853/demo.py) · [Evaluation results](https://github.com/RyanJBush/Self-Learning-AI-Agent-with-Persistent-Memory/blob/d89423fcd13a12b5510cfc707df22da02218a853/evidence/summary.json)
+
+### Secure Autonomous Code Review Platform
+
+Built a read-only Python CLI that compares two Git commits and produces advisory AST findings tied to changed lines. Reports identify the reviewed commit, source location, rule, remediation, and analysis coverage.
+
+On the frozen synthetic holdout, the changed-line mode found 4 of 5 expected findings. It omitted three unchanged findings that appeared in the full-file comparison. The report also records one parse error and three skipped files.
+
+[Repository](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform) · [Demo report](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/blob/8a181f565c1c2986bfba6750f14c60117b61ed7a/evidence/dev/changed/review.md) · [Held-out metrics](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/blob/8a181f565c1c2986bfba6750f14c60117b61ed7a/evidence/metrics.json)
+
+### Brain Tumor MRI Classification — Retrospective Benchmark
+
+Built a retrospective comparison of a compact CNN and a training-majority baseline on three labeled brain tumor categories in contrast-enhanced T1 MRI. The benchmark partitions the dataset by recorded patient ID and scores one prediction per patient.
+
+On the frozen internal test split of 46 recorded patients, the CNN scored 68.98% balanced accuracy, compared with 33.33% for the baseline. The result applies to this retrospective dataset and split.
+
+[Repository](https://github.com/RyanJBush/Brain-Tumor-MRI-Classification) · [Synthetic demo](https://github.com/RyanJBush/Brain-Tumor-MRI-Classification/blob/4ea0f416d426e78896e2ec376a02ed5b8de5e624/README.md#run-the-synthetic-demo) · [Aggregate results](https://github.com/RyanJBush/Brain-Tumor-MRI-Classification/blob/4ea0f416d426e78896e2ec376a02ed5b8de5e624/RESULTS.md)
