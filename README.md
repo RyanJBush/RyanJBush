@@ -128,6 +128,30 @@ The stub and local Ollama model each classified 16 of 24 cases correctly on the 
 
 [Repository](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder) · [Demo preview](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/relay-demo.gif) · [Frozen evaluation](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/blob/v0.1.0/docs/evaluation.md) · [Passing CI run](https://github.com/RyanJBush/Open-Source-Visual-AI-Agent-Builder/actions/runs/44870347168)
 
+### RAG Evaluation Arena
+
+Built a paired evaluation of two answer policies over the same ordered retrieval results. The report shows whether each answer was correct, whether its citations supported it, and whether it abstained when evidence was insufficient.
+
+On 12 synthetic held-out cases with a local Qwen model, the evidence-required policy passed 11/12 cases and the baseline passed 10/12. One quotation-format difference accounts for the gap. Both policies missed the same conflicting-evidence case.
+
+[Repository](https://github.com/RyanJBush/RAG-Evaluation-Arena) · [Recorded demo report](https://github.com/RyanJBush/RAG-Evaluation-Arena/blob/d37893ee8171ff2a265e7157d29674321b1447f2/examples/qwen3-4b/report.html) · [Evaluation summary](https://github.com/RyanJBush/RAG-Evaluation-Arena/blob/d37893ee8171ff2a265e7157d29674321b1447f2/examples/qwen3-4b/summary.json)
+
+### Multimodal AI Model from Scratch
+
+Trained a 14,180-parameter CPU model to answer color questions about synthetic images. The evaluation compares image-and-text input with image-only and question-only models and tests what happens when either input changes.
+
+On the frozen synthetic test set, the fused model answered 714/720 questions correctly. The stronger unimodal baseline answered 359/720 correctly. All splits used the same palette and rendering rules.
+
+[Repository](https://github.com/RyanJBush/Multimodal-AI-Model-from-Scratch) · [Paired demo examples](https://github.com/RyanJBush/Multimodal-AI-Model-from-Scratch/blob/a7c0512581f9da718760b138e97cf9458b3613dd/recorded/run/paired-examples.png) · [Evaluation report](https://github.com/RyanJBush/Multimodal-AI-Model-from-Scratch/blob/a7c0512581f9da718760b138e97cf9458b3613dd/recorded/run/report.md)
+
+### Smart Grid Monitoring & Forecasting
+
+Built an offline replay for one simulated feeder. The operator report traces one-hour-ahead load forecasts to the readings available at issue time and shows telemetry gaps and voltage alerts through recovery.
+
+On 46 common held-out targets, daily seasonal naïve forecasting had a mean absolute error of 10.13 kW, compared with 23.10 kW for persistence. The replay detected two of three labeled voltage events and produced one unmatched alert on the synthetic fixture.
+
+[Repository](https://github.com/RyanJBush/Smart-Grid-Monitoring-and-Forecasting) · [Saved operator report](https://github.com/RyanJBush/Smart-Grid-Monitoring-and-Forecasting/blob/ecc2f94a2acf18e8307eda69f8956158265d9c1f/evidence/report.html) · [Metrics](https://github.com/RyanJBush/Smart-Grid-Monitoring-and-Forecasting/blob/ecc2f94a2acf18e8307eda69f8956158265d9c1f/evidence/summary.json)
+
 ### Self-Learning AI Agent with Persistent Memory
 
 Built a local Python assistant that applies explicitly approved formatting preferences across process restarts. SQLite stores one active value per profile and preference, with commands to inspect, correct, and forget it.
