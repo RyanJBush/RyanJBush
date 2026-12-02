@@ -28,13 +28,13 @@ Built a reproducible comparison of BM25 and a pinned embedding model, with per-q
 
 Built a deterministic Planner–Implementer–Reviewer workflow that applies a fixed patch in a disposable Git repository, gates approval on an acceptance test, and stores verifiable execution traces in SQLite. The paired demo completed 3/3 runs per arm, with three memory hits when enabled and zero when disabled.
 
-[Recorded results](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/demo-evidence.json) · [Passing CI run](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/actions/runs/42434894375) · [Captioned demo](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/swarmos-demo.webm) · [Timeline screenshot](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/timeline.png) · [Recorded reviewer rejection](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/60aab7e9a3ac5802117d79c262a2536899720891/docs/media/recovery-v1/walkthrough-rejection.json)
+[Repository](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration) · [Recorded results](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/demo-evidence.json) · [Passing CI run](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/actions/runs/42434894375) · [Captioned demo](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/swarmos-demo.webm) · [Timeline screenshot](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/f956d12f9bc65be3006e0d99f581ac0009a9040e/docs/media/timeline.png) · [Recorded reviewer rejection](https://github.com/RyanJBush/Autonomous-Coding-Agent-with-MCP-and-Multi-Agent-Collaboration/blob/60aab7e9a3ac5802117d79c262a2536899720891/docs/media/recovery-v1/walkthrough-rejection.json)
 
 ### 3D Multi-Agent Trace Visualizer
 
 Built a local viewer that validates a multi-agent execution trace, replays it deterministically, and shows it as an accessible 2D event table or a Three.js agent graph. Both views share one replay controller and event inspector, so switching views keeps the replay position and selection. Trace files are read in the browser, and the built page blocks network requests (`connect-src 'none'`).
 
-All 272 tests passed in GitHub CI on the linked revision. Recorded scripted Chromium checks with software WebGL passed 32/32 for the 2D view, 40/40 for the 3D view (including the no-WebGL fallback and context loss), and 24/24 for layout at 1280 px and 375 px. The bundled trace is synthetic. A recorded walkthrough imports an actual SwarmOS v1 reviewer-rejection summary offline and checks the shared selection in 2D, software WebGL and fallback mode. The inspector labels the preceding handoff as inferred. Screen readers, hardware GPU performance and Firefox/Safari remain unverified. [Reproduce the walkthrough](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/blob/8b8e509f0ab1847cbc20482cdfdf6d19db45d12a/README.md#inspect-a-recorded-swarmos-reviewer-rejection)
+All 272 tests passed in GitHub CI on the linked revision. Scripted Chromium checks with software WebGL, recorded on 2026-11-21 before the SwarmOS importer, passed 32/32 for the 2D view, 40/40 for the 3D view (including the no-WebGL fallback and context loss), and 24/24 for layout at 1280 px and 375 px. The bundled trace is synthetic. A recorded walkthrough imports an actual SwarmOS v1 reviewer-rejection summary offline and checks the shared selection in 2D, software WebGL and fallback mode. The inspector labels the preceding handoff as inferred. Screen readers, hardware GPU performance and Firefox/Safari remain unverified. [Reproduce the walkthrough](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/blob/8b8e509f0ab1847cbc20482cdfdf6d19db45d12a/README.md#inspect-a-recorded-swarmos-reviewer-rejection)
 
 [Repository](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre) · [Passing CI run](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/actions/runs/46566271992) · [Synthetic trace](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/blob/8b8e509f0ab1847cbc20482cdfdf6d19db45d12a/fixtures/synthetic-trace.json) · [Browser check record](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/blob/8b8e509f0ab1847cbc20482cdfdf6d19db45d12a/README.md#commands) · [Known limitations](https://github.com/RyanJBush/3D-Multi-Agent-Swarm-Command-Centre/blob/8b8e509f0ab1847cbc20482cdfdf6d19db45d12a/README.md#known-limitations)
 
@@ -78,7 +78,7 @@ Built a reproducible voltage replay comparing fixed limits with a causal rolling
 
 Built a CI gate that compares a candidate retrieval run with a pinned baseline using paired BM25 Recall@3 and exact arithmetic. The gate checks that the reports are comparable before applying the regression threshold.
 
-In the hosted synthetic demo, a drop of exactly 0.05 passed, a drop of 0.10 failed, and a missing query made the comparison invalid.
+In the hosted synthetic demo, a drop of exactly 0.05 passed, a drop of 0.10 failed, and a missing query made the comparison invalid. A fix so that a pull request without a candidate fails closed is under review.
 
 [Repository](https://github.com/RyanJBush/Model-Regression-Detection-System) · [Hosted demo](https://github.com/RyanJBush/Model-Regression-Detection-System/blob/88162ed4217ab005e02d236552a6c2242687da12/README.md#hosted-demo-github-actions) · [Passing boundary run](https://github.com/RyanJBush/Model-Regression-Detection-System/actions/runs/42453419077)
 
@@ -102,21 +102,21 @@ On 56,962 held-out transactions with 75 labeled frauds, logistic regression scor
 
 Built a filing analyst that answers supported questions from one Microsoft FY2024 10-K with source-linked facts, deterministic calculations, and validated citations. Unsupported questions return an explicit unresolved result.
 
-The frozen 40-case evaluation recorded 16/16 correct values, 8/8 correct calculations, 40/40 citation-valid cases, and 24/24 appropriate non-answers.
+The frozen 40-case evaluation, written by the implementer and not held out, recorded 16/16 correct values, 8/8 correct calculations, 40/40 citation-valid cases, and 24/24 appropriate non-answers.
 
 [Repository](https://github.com/RyanJBush/Financial-Report-Analyst-Agent) · [Demo](https://github.com/RyanJBush/Financial-Report-Analyst-Agent/blob/832a2d2386c136bc407e9b4542a726d8c77f4143/docs/DEMO.md) · [Frozen evaluation](https://github.com/RyanJBush/Financial-Report-Analyst-Agent/blob/832a2d2386c136bc407e9b4542a726d8c77f4143/evaluation/results/answer_eval_release_snapshot_mode.txt)
 
 ### God's Eye View — 3D Geospatial Intelligence
 
-Built an interactive Three.js globe and table for exploring historical earthquake records and descriptive DBSCAN groupings. The reproducible Python analysis uses one frozen 623-record USGS snapshot. The public demo uses synthetic points.
+Built an interactive Three.js globe and table for exploring historical earthquake records and descriptive DBSCAN groupings. The Python analysis runs locally on one frozen, hash-recorded 623-record USGS snapshot that is not redistributed. The public demo uses synthetic points.
 
-[Repository](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence) · [Public synthetic demo](https://ryanjbush.github.io/Gods-Eye-View-3D-Geospatial-Intelligence/) · [Data and analysis contract](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/blob/e62f68838f8db611be85a422fad1d1fed023d8f8/docs/contract.md) · [Passing CI run](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/actions/runs/43692802108)
+[Repository](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence) · [Public synthetic demo](https://ryanjbush.github.io/Gods-Eye-View-3D-Geospatial-Intelligence/) · [Data and analysis contract](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/blob/e62f68838f8db611be85a422fad1d1fed023d8f8/docs/contract.md) · [Passing CI run](https://github.com/RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence/actions/runs/46225354587)
 
 ### Voice-Enabled Multimodal Operations Agent
 
 Built a local dashboard-triage prototype that uses Whisper to transcribe audio, Granite Vision to extract dashboard readings, and deterministic checks to answer questions about one supported metric at a time.
 
-The recorded synthetic benchmark completed 12/12 typed and text-to-speech calls with schema-valid output. The current snapshot passed 98 tests. The recorded model benchmark used an earlier adapter revision.
+The recorded synthetic benchmark completed 12/12 typed and text-to-speech calls with schema-valid output. The linked snapshot passed 98 tests; main now passes 100 in hosted CI. The recorded model benchmark used an earlier adapter revision.
 
 [Repository](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent) · [Local demo](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/DEMO.md) · [Recorded benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/benchmark/REPORT-run-002.md)
 
