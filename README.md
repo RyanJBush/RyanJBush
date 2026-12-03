@@ -116,11 +116,11 @@ Built an interactive Three.js globe and table for exploring historical earthquak
 
 Built a local dashboard-triage prototype that uses Whisper to transcribe audio, Granite Vision to extract dashboard readings, and deterministic checks to answer questions about one supported metric at a time.
 
-The recorded synthetic benchmark completed 12/12 typed and text-to-speech calls with schema-valid output. The linked snapshot passed 98 tests; main now passes 101 in hosted CI. The recorded model benchmark used an earlier adapter revision.
+The recorded synthetic benchmark completed 12/12 typed and text-to-speech calls with schema-valid output. The linked snapshot passed 98 tests; main now passes 114 in hosted CI. The recorded model benchmark used an earlier adapter revision.
 
-A supplementary, out-of-domain check ran the same local pipeline on 240 public-domain (CC0) human voice commands from 10 speakers. Strict word error rate was 15.8% as recorded and 28.4% with artificial noise (7.4% and 18.0% after number normalisation). 18 of 20 end-to-end runs gave the correct out-of-scope refusal; 2 timed out. Human speech for the supported dashboard questions is still untested.
+A supplementary, out-of-domain check ran the same local pipeline on 240 public-domain (CC0) human voice commands from 10 speakers. Strict word error rate was 15.8% as recorded and 28.4% with artificial noise (7.4% and 18.0% after number normalisation). 18 of 20 end-to-end runs gave the correct out-of-scope refusal; 2 timed out. 21 clips whose reference transcripts may not match the audio were not checked by listening. Human speech for the supported dashboard questions is still untested.
 
-[Repository](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent) · [Local demo](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/DEMO.md) · [Recorded benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/benchmark/REPORT-run-002.md) · [Supplementary human-speech benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/c7d2156c07da38024ae04f2db09936e119731a32/benchmark/speech-supplementary/README.md)
+[Repository](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent) · [Local demo](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/DEMO.md) · [Recorded benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/7021e3c4d2966be41a07a2f44ab3ff4dc06c2e7b/benchmark/REPORT-run-002.md) · [Supplementary human-speech benchmark](https://github.com/RyanJBush/Voice-Enabled-Multimodal-Operations-Agent/blob/eba4e9b07703f1c04878b006a1d500f2ce63fd21/benchmark/speech-supplementary/README.md)
 
 ### Relay
 
